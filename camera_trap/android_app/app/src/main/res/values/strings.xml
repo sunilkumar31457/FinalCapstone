@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">WildAI Camera Trap</string>
+    <string name="title_camera_trap">CAMERA TRAP</string>
+    <string name="status_connected">🟢 Connected</string>
+    <string name="status_disconnected">🔴 Disconnected</string>
+    <string name="btn_start">START CAMERA TRAP</string>
+    <string name="btn_stop">STOP CAMERA TRAP</string>
+</resources>

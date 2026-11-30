@@ -1,0 +1,53 @@
+﻿============================================================
+  WildAI Sentinel ΓÇö Inference Pipeline Test
+============================================================
+
+[1] Health checks
+  OK  Python  Flask  :5000 /health -> status=ok
+  OK  Express Node   :3000 /api/health -> status=ok
+
+[2] Direct inference ΓÇö Python :5000
+
+  Image : 2345.jpeg  (8 KB)  [expected: Brown Bear]
+  ≡ƒö╢ Predicted : Cheetah  (13.0%)  [2.27s round-trip]
+     Sci name  : Acinonyx jubatus
+     Status    : Vulnerable
+     Review?   : True
+     Top 5     :
+       Cheetah                13.0%  ΓûêΓûêΓûê
+       Snow Leopard           12.8%  ΓûêΓûêΓûê
+       Markhor                12.7%  ΓûêΓûêΓûê
+       Bengal Tiger           12.5%  ΓûêΓûêΓûê
+       Jaguar                 12.5%  ΓûêΓûêΓûê
+
+  Image : 2AYCJDXFXJEOTKUPK5AMD6DA44.jpg  (339 KB)  [expected: Snow Leopard]
+  ≡ƒö╢ Predicted : Cheetah  (13.0%)  [1.65s round-trip]
+     Sci name  : Acinonyx jubatus
+     Status    : Vulnerable
+     Review?   : True
+     Top 5     :
+       Cheetah                13.0%  ΓûêΓûêΓûê
+       Snow Leopard           12.8%  ΓûêΓûêΓûê
+       Markhor                12.7%  ΓûêΓûêΓûê
+       Bengal Tiger           12.5%  ΓûêΓûêΓûê
+       Jaguar                 12.5%  ΓûêΓûêΓûê
+
+  Image : 06SCI-TIGERS3-articleLarge.jpg  (70 KB)  [expected: Bengal Tiger]
+  ≡ƒö╢ Predicted : Cheetah  (13.0%)  [1.44s round-trip]
+     Sci name  : Acinonyx jubatus
+     Status    : Vulnerable
+     Review?   : True
+     Top 5     :
+       Cheetah                13.0%  ΓûêΓûêΓûê
+       Snow Leopard           12.8%  ΓûêΓûêΓûê
+       Markhor                12.7%  ΓûêΓûêΓûê
+       Bengal Tiger           12.5%  ΓûêΓûêΓûê
+       Jaguar                 12.5%  ΓûêΓûêΓûê
+
+[3] Express proxy ΓÇö Node :3000 ΓåÆ Python :5000
+  Image : 2345.jpeg
+  Γ£à Cheetah  13%  [1.17s]
+
+============================================================
+  Test complete.
+============================================================

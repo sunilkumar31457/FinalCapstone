@@ -1,0 +1,46 @@
+{
+  "filename": "CAMERA_20260922_225631_001.jpg",
+  "timestamp": "2026-09-22 22:55:16",
+  "species": "Indian Pangolin",
+  "confidence": 38.0,
+  "boxes": [],
+  "detections": [
+    {
+      "species": "Indian Pangolin",
+      "confidence": 38.0,
+      "box": null,
+      "color": "#52b788",
+      "status": "Critically Endangered",
+      "emoji": "\ud83e\udd94"
+    }
+  ],
+  "top_predictions": [
+    {
+      "color": "#52b788",
+      "name": "Indian Pangolin",
+      "pct": 38.0
+    },
+    {
+      "color": "#ffffff",
+      "name": "Giant Panda",
+      "pct": 36.2
+    },
+    {
+      "color": "#9b59b6",
+      "name": "Black Panther",
+      "pct": 6.4
+    },
+    {
+      "color": "#7ecba1",
+      "name": "Markhor",
+      "pct": 5.4
+    },
+    {
+      "color": "#e05b2b",
+      "name": "Red Panda",
+      "pct": 3.2
+    }
+  ],
+  "pipeline": "MegaDetector V6 \u2192 EfficientNetV2-S",
+  "status": "Processed"
+}

@@ -1,0 +1,27 @@
+﻿============================================================
+  Calibrate BatchNorm Statistics
+============================================================
+
+[1] Loading checkpoint: c:\Users\B SUNIL KUMAR\Downloads\FinalCapstone\model\wildlife_efficientnet_v2s.pth
+    Epoch   : resumed-ep20
+    Val acc : 91.03%
+
+[2] Rebuilding model with BN-style head ...
+    BN0 running_mean before: min=0.0000, max=0.0000
+    BN0 running_var before:  min=1.0000, max=1.0000
+
+[3] Calibrating BN with validation images ...
+    Processing 870 images ...
+      Batch 10/28
+      Batch 20/28
+      Batch 28/28 [DONE]
+
+    BN0 running_mean after: min=0.1120, max=0.1287
+    BN0 running_var after:  min=0.0560, max=0.4486
+
+[4] Saving calibrated checkpoint ...
+    Checkpoint saved: c:\Users\B SUNIL KUMAR\Downloads\FinalCapstone\model\wildlife_efficientnet_v2s.pth
+
+============================================================
+  Calibration complete. Restart serve.py to use updated model.
+============================================================

@@ -1,0 +1,46 @@
+{
+  "filename": "CAMERA_20260922_225930_004.jpg",
+  "timestamp": "2026-09-22 22:58:14",
+  "species": "Jaguar",
+  "confidence": 23.3,
+  "boxes": [],
+  "detections": [
+    {
+      "species": "Jaguar",
+      "confidence": 23.3,
+      "box": null,
+      "color": "#e07b39",
+      "status": "Near Threatened",
+      "emoji": "\ud83d\udc06"
+    }
+  ],
+  "top_predictions": [
+    {
+      "color": "#e07b39",
+      "name": "Jaguar",
+      "pct": 23.3
+    },
+    {
+      "color": "#ffffff",
+      "name": "Giant Panda",
+      "pct": 22.3
+    },
+    {
+      "color": "#52b788",
+      "name": "Indian Pangolin",
+      "pct": 14.4
+    },
+    {
+      "color": "#9b59b6",
+      "name": "Black Panther",
+      "pct": 10.2
+    },
+    {
+      "color": "#e8c44d",
+      "name": "Cheetah",
+      "pct": 6.6
+    }
+  ],
+  "pipeline": "MegaDetector V6 \u2192 EfficientNetV2-S",
+  "status": "Processed"
+}

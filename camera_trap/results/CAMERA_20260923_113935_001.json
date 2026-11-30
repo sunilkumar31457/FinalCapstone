@@ -1,0 +1,46 @@
+{
+  "filename": "CAMERA_20260923_113935_001.jpg",
+  "timestamp": "2026-09-23 11:38:18",
+  "species": "Giant Panda",
+  "confidence": 63.7,
+  "boxes": [],
+  "detections": [
+    {
+      "species": "Giant Panda",
+      "confidence": 63.7,
+      "box": null,
+      "color": "#ffffff",
+      "status": "Vulnerable",
+      "emoji": "\ud83d\udc3c"
+    }
+  ],
+  "top_predictions": [
+    {
+      "color": "#ffffff",
+      "name": "Giant Panda",
+      "pct": 63.7
+    },
+    {
+      "color": "#d4a853",
+      "name": "Bengal Tiger",
+      "pct": 6.4
+    },
+    {
+      "color": "#e07b39",
+      "name": "Jaguar",
+      "pct": 5.2
+    },
+    {
+      "color": "#9b59b6",
+      "name": "Black Panther",
+      "pct": 5.1
+    },
+    {
+      "color": "#7ecba1",
+      "name": "Markhor",
+      "pct": 4.8
+    }
+  ],
+  "pipeline": "MegaDetector V6 \u2192 EfficientNetV2-S",
+  "status": "Processed"
+}

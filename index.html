@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="WildAI Sentinel — AI-powered wildlife camera-trap monitoring and species classification platform for conservation rangers and researchers.">
+  <meta name="keywords"
+    content="wildlife monitoring, AI conservation, camera trap, species classification, EfficientNetV2, MegaDetector, snow leopard, bengal tiger, red panda, pangolin">
+  <meta name="author" content="WildAI Sentinel Conservation Platform">
+  <meta property="og:title" content="WildAI Sentinel — Wildlife AI Monitoring">
+  <meta property="og:description"
+    content="AI-powered camera-trap monitoring for India's five endangered wildlife species">
+  <title>WildAI Sentinel — Wildlife Conservation AI Platform</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebar-overlay"></div>
+
+  <!-- App Shell -->
+  <div id="app">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" role="navigation" aria-label="Main navigation">
+      <!-- Content injected by app.js -->
+    </aside>
+
+    <!-- Main Area -->
+    <div id="main-content" role="main">
+
+      <!-- Topbar -->
+      <header id="topbar" role="banner">
+        <!-- Toggle -->
+        <button class="topbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+          ☰
+        </button>
+
+        <!-- Breadcrumb -->
+        <div class="topbar-breadcrumb">
+          <span class="page-title" id="topbar-title">Dashboard</span>
+          <span class="topbar-sep">·</span>
+          <span class="page-subtitle" id="topbar-subtitle">Ranger Overview</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="topbar-actions">
+          <div class="topbar-status">
+            <div class="status-dot"></div>
+            System Live
+          </div>
+          <button class="topbar-btn" title="Notifications" aria-label="Notifications" onclick="navigate('alerts')">
+            🔔
+            <span class="badge"></span>
+          </button>
+          <button class="topbar-btn" title="Settings" aria-label="Settings" onclick="navigate('settings')">⚙️</button>
+          <button class="topbar-btn" title="Refresh data" aria-label="Refresh"
+            onclick="showToast('Data refreshed ✅','success')">🔄</button>
+        </div>
+      </header>
+
+      <!-- Page Container -->
+      <div id="page-container" aria-live="polite">
+        <!-- Page content rendered here by app.js -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>

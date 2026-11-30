@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mobile Camera-Trap — WildAI Sentinel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060e09;
+      --card: #0d2216;
+      --border: rgba(82, 183, 136, 0.25);
+      --accent: #52b788;
+      --accent-glow: rgba(82, 183, 136, 0.4);
+      --gold: #d4a853;
+      --danger: #e05b2b;
+      --text: #e8f5e9;
+      --text-muted: #83aa90;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    .header {
+      background: rgba(10, 26, 15, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .dot.green { background: #52b788; box-shadow: 0 0 8px #52b788; }
+    .dot.red { background: #e05b2b; box-shadow: 0 0 8px #e05b2b; }
+
+    .main {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Viewfinder Card */
+    .viewfinder-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      cursor: pointer;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .viewfinder-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      z-index: 5;
+    }
+    .reticle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px; height: 160px;
+      border: 1px dashed rgba(82, 183, 136, 0.4);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .reticle::before, .reticle::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      border-color: var(--accent);
+      border-style: solid;
+    }
+    .reticle::before { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+    .reticle::after { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+    .shutter-flash {
+      position: absolute;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.1s ease-out;
+      z-index: 10;
+    }
+    .shutter-flash.flash { opacity: 0.85; }
+
+    /* In-viewfinder fallback state */
+    .viewfinder-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    /* Telemetry Counters */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .counter-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .counter-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .color-accent { color: var(--accent); }
+    .color-gold { color: var(--gold); }
+    .color-danger { color: var(--danger); }
+
+    /* Config and Status */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-label { color: var(--text-muted); font-weight: 600; }
+    .row-val { font-family: var(--font-mono); font-size: 0.78rem; }
+
+    input, select {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn-action {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: all 0.15s ease;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, #1b4332, #52b788);
+      color: #031409;
+    }
+    .btn-start:active { transform: scale(0.98); filter: brightness(1.1); }
+    .btn-stop {
+      background: linear-gradient(135deg, #781d1d, #e05b2b);
+      color: #ffffff;
+    }
+
+    .btn-snap {
+      background: rgba(82, 183, 136, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-snap:active { background: rgba(82, 183, 136, 0.3); }
+
+    .notice-box {
+      background: rgba(212, 168, 83, 0.1);
+      border: 1px solid rgba(212, 168, 83, 0.3);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      color: #f3d492;
+      line-height: 1.4;
+    }
+
+    .eco-dimmer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      color: #52b788;
+    }
+    .eco-dimmer.active { display: flex; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Native Camera Shutter (Section 2, 3, 5 - Works 100% on any mobile browser!) -->
+  <input type="file" id="native-camera-input" accept="image/*" capture="environment" style="display:none">
+
+  <div class="header">
+    <div class="header-title">
+      <span>📱</span>
+      <span>CAMERA TRAP</span>
+    </div>
+    <div class="conn-pill" id="conn-pill">
+      <span class="dot red" id="conn-dot"></span>
+      <span id="conn-text">Connecting...</span>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Viewfinder -->
+    <div class="viewfinder-card" id="viewfinder-card" onclick="onViewfinderClick()">
+      <video id="video-feed" autoplay playsinline muted style="display:none"></video>
+      <img id="preview-img" class="preview-img" alt="Captured photo">
+
+      <div class="reticle" id="reticle"></div>
+      <div class="shutter-flash" id="shutter-flash"></div>
+
+      <!-- Fallback when Chrome blocks live stream over insecure HTTP -->
+      <div class="viewfinder-fallback" id="viewfinder-fallback">
+        <div style="font-size: 2.8rem; margin-bottom: 6px">📸</div>
+        <div style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #fff;">
+          Tap to Open Phone Camera
+        </div>
+        <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; max-width: 260px;">
+          Takes photo with your phone's camera and automatically transfers to laptop
+        </div>
+      </div>
+
+      <div class="viewfinder-overlay">
+        <div style="font-size: 0.7rem; font-weight: 700; color: var(--accent); background: rgba(0,0,0,0.65); padding: 2px 8px; border-radius: 6px; width: fit-content;" id="trap-state-badge">
+          READY
+        </div>
+        <div style="font-size: 0.65rem; color: #fff; text-shadow: 0 1px 3px #000; font-family: var(--font-mono)" id="overlay-timer">
+          INTERVAL: 5s
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Snap Button -->
+    <button type="button" class="btn-snap" onclick="triggerNativeCamera()">
+      <span>📷</span>
+      <span>Take Photo &amp; Transfer to Laptop</span>
+    </button>
+
+    <!-- Telemetry Counters -->
+    <div class="counters-grid">
+      <div class="counter-box">
+        <div class="counter-label">Captured</div>
+        <div class="counter-num color-accent" id="cnt-captured">0</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-label">Sent</div>
+        <div class="counter-num color-accent" id="cnt-sent">0</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-label">Queued/Fail</div>
+        <div class="counter-num color-gold" id="cnt-failed">0</div>
+      </div>
+    </div>
+
+    <!-- Controls & Config -->
+    <div class="panel">
+      <div class="row">
+        <span class="row-label">Laptop IP:Port</span>
+        <input type="text" id="input-server" value="{{ local_ip }}:{{ port }}" style="width: 170px;">
+      </div>
+      <div class="row">
+        <span class="row-label">Capture Interval</span>
+        <select id="select-interval">
+          <option value="1">1 second</option>
+          <option value="5" selected>5 seconds</option>
+          <option value="10">10 seconds</option>
+          <option value="30">30 seconds</option>
+          <option value="60">1 minute</option>
+          <option value="300">5 minutes</option>
+        </select>
+      </div>
+      <div class="row">
+        <span class="row-label">Last Transfer</span>
+        <span class="row-val" id="text-last-transfer" style="color: var(--accent)">None</span>
+      </div>
+      <div class="row">
+        <span class="row-label">Status</span>
+        <span class="row-val" id="text-transfer-status">Idle</span>
+      </div>
+      <div class="row" style="margin-top: 4px">
+        <span class="row-label">Eco Battery Saver</span>
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.75rem;cursor:pointer">
+          <input type="checkbox" id="check-eco"> Dim screen while running
+        </label>
+      </div>
+    </div>
+
+    <!-- Start / Stop Button -->
+    <button class="btn-action btn-start" id="btn-trap" onclick="toggleCameraTrap()">
+      <span>▶️</span>
+      <span id="btn-trap-text">START CAMERA TRAP</span>
+    </button>
+
+    <!-- Chrome Mobile Live Viewfinder Hint -->
+    <div class="notice-box" id="chrome-hint-box" style="display:none">
+      💡 <strong>Want continuous live viewfinder stream without tapping?</strong><br>
+      Chrome blocks video streaming over HTTP IP addresses. To unlock full live streaming:<br>
+      1. In Chrome, open: <code>chrome://flags</code><br>
+      2. Search: <code>unsafely-treat-insecure-origin-as-secure</code><br>
+      3. Enter: <code>http://{{ local_ip }}:{{ port }}</code> &amp; Enable.
+    </div>
+
+  </div>
+
+  <!-- Eco Dimmer Screen (Section 17) -->
+  <div class="eco-dimmer" id="eco-dimmer" onclick="wakeFromDim()">
+    <div style="font-size: 3rem; margin-bottom: 12px">🔋</div>
+    <div style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800">CAMERA TRAP RUNNING</div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 20px">Screen dimmed to save battery.<br>Tap anywhere to unlock controls.</div>
+    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #fff" id="eco-stats-text">Captured: 0 | Sent: 0</div>
+  </div>
+
+  <canvas id="hidden-canvas" style="display:none"></canvas>
+
+  <script>
+    let isRunning = false;
+    let captureTimer = null;
+    let imageCounter = 0;
+    let imagesSent = 0;
+    let imagesFailed = 0;
+    let isConnected = false;
+    let hasLiveStream = false;
+    let stream = null;
+
+    let pendingQueue = [];
+
+    // Trigger phone native camera shutter
+    function triggerNativeCamera() {
+      document.getElementById('native-camera-input').click();
+    }
+
+    function onViewfinderClick() {
+      if (!hasLiveStream) {
+        triggerNativeCamera();
+      }
+    }
+
+    // Try starting live viewfinder
+    async function initCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        console.warn('getUserMedia not supported in this context (insecure HTTP). Using native camera shutter.');
+        showFallbackView();
+        return;
+      }
+
+      try {
+        const constraints = {
+          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        };
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+        const video = document.getElementById('video-feed');
+        video.srcObject = stream;
+        video.style.display = 'block';
+        document.getElementById('viewfinder-fallback').style.display = 'none';
+        await video.play().catch(() => {});
+        hasLiveStream = true;
+      } catch (err) {
+        console.warn('getUserMedia failed:', err);
+        showFallbackView();
+      }
+    }
+
+    function showFallbackView() {
+      hasLiveStream = false;
+      document.getElementById('video-feed').style.display = 'none';
+      document.getElementById('viewfinder-fallback').style.display = 'flex';
+      document.getElementById('chrome-hint-box').style.display = 'block';
+    }
+
+    // Handle photo taken via native phone camera
+    document.getElementById('native-camera-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      imageCounter++;
+      document.getElementById('cnt-captured').textContent = imageCounter;
+      const filename = generateFilename();
+
+      // Show preview in viewfinder
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const preview = document.getElementById('preview-img');
+        preview.src = evt.target.result;
+        preview.style.display = 'block';
+        document.getElementById('viewfinder-fallback').style.display = 'none';
+        triggerFlash();
+      };
+      reader.readAsDataURL(file);
+
+      // Upload immediately
+      uploadImageBlob(file, filename);
+
+      // Clear input so same file can be captured again
+      e.target.value = '';
+
+      // If running in camera trap mode without stream, trigger next capture on interval
+      if (isRunning && !hasLiveStream) {
+        const intervalSec = parseInt(document.getElementById('select-interval').value) || 5;
+        document.getElementById('text-transfer-status').textContent = `Next photo in ${intervalSec}s...`;
+        setTimeout(() => {
+          if (isRunning) triggerNativeCamera();
+        }, intervalSec * 1000);
+      }
+    });
+
+    function getServerBase() {
+      const val = document.getElementById('input-server').value.trim();
+      if (!val) return window.location.origin || 'http://{{ local_ip }}:{{ port }}';
+      if (!val.startsWith('http://') && !val.startsWith('https://')) {
+        const proto = window.location.protocol && window.location.protocol.startsWith('http') ? window.location.protocol : 'http:';
+        return proto + '//' + val;
+      }
+      return val;
+    }
+
+    // Periodic heartbeat to laptop server (Section 9)
+    async function sendHeartbeat() {
+      const base = getServerBase();
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 2000);
+        
+        // POST to /heartbeat to notify server phone is live!
+        const resp = await fetch(base + '/heartbeat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            device: 'Android Phone (Mobile Client)',
+            battery: 'Normal',
+            timestamp: Date.now()
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+
+        if (resp.ok) {
+          isConnected = true;
+          document.getElementById('conn-dot').className = 'dot green';
+          document.getElementById('conn-text').textContent = 'Connected';
+          if (pendingQueue.length > 0) flushPendingQueue();
+          return;
+        }
+      } catch (e) {
+        // Fallback GET /health
+        try {
+          const resp = await fetch(base + '/health?from=phone');
+          if (resp.ok) {
+            isConnected = true;
+            document.getElementById('conn-dot').className = 'dot green';
+            document.getElementById('conn-text').textContent = 'Connected';
+            if (pendingQueue.length > 0) flushPendingQueue();
+            return;
+          }
+        } catch (ex) {}
+      }
+
+      isConnected = false;
+      document.getElementById('conn-dot').className = 'dot red';
+      document.getElementById('conn-text').textContent = 'Disconnected';
+    }
+
+    setInterval(sendHeartbeat, 2500);
+    sendHeartbeat();
+
+    // Generate compliant filename: CAMERA_YYYYMMDD_HHMMSS_XXX.jpg (Section 4)
+    function generateFilename() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const mm = pad(now.getMonth() + 1);
+      const dd = pad(now.getDate());
+      const hh = pad(now.getHours());
+      const mi = pad(now.getMinutes());
+      const ss = pad(now.getSeconds());
+      const seq = String(imageCounter).padStart(3, '0');
+      return `CAMERA_${yyyy}${mm}${dd}_${hh}${mi}${ss}_${seq}.jpg`;
+    }
+
+    function triggerFlash() {
+      const el = document.getElementById('shutter-flash');
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 120);
+    }
+
+    // Capture & upload from live video stream
+    async function captureFromStream() {
+      const video = document.getElementById('video-feed');
+      const canvas = document.getElementById('hidden-canvas');
+      if (!video || !canvas || video.readyState < 2) return;
+
+      const w = video.videoWidth || 1280;
+      const h = video.videoHeight || 720;
+      canvas.width = w;
+      canvas.height = h;
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, w, h);
+      triggerFlash();
+
+      imageCounter++;
+      document.getElementById('cnt-captured').textContent = imageCounter;
+      const filename = generateFilename();
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        uploadImageBlob(blob, filename);
+      }, 'image/jpeg', 0.85);
+    }
+
+    // Upload image to laptop
+    async function uploadImageBlob(blobOrFile, filename) {
+      document.getElementById('text-transfer-status').textContent = 'Sending ' + filename + '...';
+
+      if (!isConnected) {
+        queueFailedImage(blobOrFile, filename, 'Wi-Fi Offline');
+        return;
+      }
+
+      const base = getServerBase();
+      const form = new FormData();
+      form.append('image', blobOrFile, filename);
+
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 8000);
+        const resp = await fetch(base + '/upload', {
+          method: 'POST',
+          body: form,
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+
+        if (resp.ok) {
+          imagesSent++;
+          document.getElementById('cnt-sent').textContent = imagesSent;
+          document.getElementById('text-last-transfer').textContent = filename;
+          document.getElementById('text-transfer-status').textContent = '✅ Transferred';
+          return;
+        }
+      } catch (e) {
+        console.warn('Upload error:', e);
+      }
+
+      queueFailedImage(blobOrFile, filename, 'Network Timeout');
+    }
+
+    function queueFailedImage(blobOrFile, filename, reason) {
+      pendingQueue.push({ blob: blobOrFile, filename: filename, timestamp: Date.now() });
+      imagesFailed = pendingQueue.length;
+      document.getElementById('cnt-failed').textContent = imagesFailed;
+      document.getElementById('text-transfer-status').textContent = '⚠️ Queued (' + reason + ')';
+    }
+
+    // Flush pending queue upon reconnection (Section 10)
+    async function flushPendingQueue() {
+      if (pendingQueue.length === 0 || !isConnected) return;
+      document.getElementById('text-transfer-status').textContent = `Retrying ${pendingQueue.length} queued...`;
+
+      while (pendingQueue.length > 0 && isConnected) {
+        const item = pendingQueue[0];
+        const base = getServerBase();
+        const form = new FormData();
+        form.append('image', item.blob, item.filename);
+
+        try {
+          const resp = await fetch(base + '/upload', { method: 'POST', body: form });
+          if (resp.ok) {
+            pendingQueue.shift();
+            imagesSent++;
+            imagesFailed = pendingQueue.length;
+            document.getElementById('cnt-sent').textContent = imagesSent;
+            document.getElementById('cnt-failed').textContent = imagesFailed;
+            document.getElementById('text-last-transfer').textContent = item.filename;
+          } else {
+            break;
+          }
+        } catch (e) {
+          break;
+        }
+      }
+    }
+
+    // Start / Stop Trap
+    function toggleCameraTrap() {
+      if (isRunning) {
+        stopTrap();
+      } else {
+        startTrap();
+      }
+    }
+
+    function startTrap() {
+      isRunning = true;
+      const intervalSec = parseInt(document.getElementById('select-interval').value) || 5;
+
+      const btn = document.getElementById('btn-trap');
+      btn.className = 'btn-action btn-stop';
+      btn.innerHTML = '<span>⏹️</span><span>STOP CAMERA TRAP</span>';
+
+      document.getElementById('trap-state-badge').textContent = 'ARMED · ACTIVE';
+      document.getElementById('trap-state-badge').style.color = '#e05b2b';
+      document.getElementById('overlay-timer').textContent = `EVERY ${intervalSec}s`;
+
+      if (hasLiveStream) {
+        // Stream mode: automated interval capture
+        captureFromStream();
+        captureTimer = setInterval(captureFromStream, intervalSec * 1000);
+      } else {
+        // Native camera mode: prompt camera shutter immediately
+        triggerNativeCamera();
+      }
+
+      if (document.getElementById('check-eco').checked) {
+        setTimeout(() => {
+          if (isRunning) {
+            document.getElementById('eco-dimmer').classList.add('active');
+            document.getElementById('eco-stats-text').textContent = `Captured: ${imageCounter} | Sent: ${imagesSent}`;
+          }
+        }, 3000);
+      }
+    }
+
+    function stopTrap() {
+      isRunning = false;
+      clearInterval(captureTimer);
+      captureTimer = null;
+
+      const btn = document.getElementById('btn-trap');
+      btn.className = 'btn-action btn-start';
+      btn.innerHTML = '<span>▶️</span><span>START CAMERA TRAP</span>';
+
+      document.getElementById('trap-state-badge').textContent = 'STANDBY';
+      document.getElementById('trap-state-badge').style.color = 'var(--accent)';
+      document.getElementById('text-transfer-status').textContent = 'Stopped';
+      document.getElementById('eco-dimmer').classList.remove('active');
+    }
+
+    function wakeFromDim() {
+      document.getElementById('eco-dimmer').classList.remove('active');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const serverInput = document.getElementById('input-server');
+      if (serverInput && window.location.host) {
+        serverInput.value = window.location.host;
+      }
+      initCamera();
+    });
+  </script>
+</body>
+</html>

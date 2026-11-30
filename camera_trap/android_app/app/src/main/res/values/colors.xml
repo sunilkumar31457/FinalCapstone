@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0A1A0F</color>
+    <color name="surface_dark">#102C19</color>
+    <color name="accent_green">#52B788</color>
+    <color name="accent_light">#B7E4C7</color>
+    <color name="gold">#D4A853</color>
+    <color name="danger_red">#E05B2B</color>
+    <color name="text_light">#E8F5E9</color>
+    <color name="text_muted">#7CA889</color>
+    <color name="border_color">#3352B788</color>
+</resources>

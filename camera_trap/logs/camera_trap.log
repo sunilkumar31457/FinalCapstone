@@ -1,0 +1,212 @@
+[22:11:22] Background camera-trap ingestion watcher started.
+[22:11:45] Background camera-trap ingestion watcher started.
+[22:11:56] Image received: CAMERA_20260922_213501_001.jpg
+[22:11:56] Detection started for CAMERA_20260922_213501_001.jpg
+[22:11:56] Detection completed
+[22:11:56] Species: Bengal Tiger
+[22:11:56] Confidence: 90.2%
+[22:12:18] Image received: CAMERA_20260922_213505_002.jpg
+[22:12:18] Detection started for CAMERA_20260922_213505_002.jpg
+[22:12:19] Detection completed
+[22:12:19] Species: Bengal Tiger
+[22:12:19] Confidence: 96.5%
+[22:12:19] Image received: CAMERA_20260922_213510_003.jpg
+[22:12:19] Detection started for CAMERA_20260922_213510_003.jpg
+[22:12:19] Detection completed
+[22:12:19] Species: Bengal Tiger
+[22:12:19] Confidence: 94.8%
+[22:12:19] Image received: CAMERA_20260922_213515_004.jpg
+[22:12:19] Detection started for CAMERA_20260922_213515_004.jpg
+[22:12:19] Detection completed
+[22:12:19] Species: Bengal Tiger
+[22:12:19] Confidence: 90.2%
+[22:34:59] Background camera-trap ingestion watcher started.
+[22:39:19] Image received: CAMERA_20260922_224035_001.jpg
+[22:39:19] Detection started for CAMERA_20260922_224035_001.jpg
+[22:39:20] Detection completed
+[22:39:20] Species: Giant Panda
+[22:39:20] Confidence: 55.3%
+[22:39:31] Image received: CAMERA_20260922_224048_002.jpg
+[22:39:31] Detection started for CAMERA_20260922_224048_002.jpg
+[22:39:32] Detection completed
+[22:39:32] Species: Giant Panda
+[22:39:32] Confidence: 50.0%
+[22:51:08] Background camera-trap ingestion watcher started.
+[22:55:14] Image received: CAMERA_20260922_225631_001.jpg
+[22:55:14] Detection started for CAMERA_20260922_225631_001.jpg
+[22:55:14] Image received: CAMERA_20260922_225631_001.jpg
+[22:55:14] Detection started for CAMERA_20260922_225631_001.jpg
+[22:55:15] Detection completed
+[22:55:15] Species: Indian Pangolin
+[22:55:15] Confidence: 38.0%
+[22:55:16] Detection completed
+[22:55:16] Species: Indian Pangolin
+[22:55:16] Confidence: 38.0%
+[22:55:16] Detection error on CAMERA_20260922_225631_001.jpg: [WinError 2] The system cannot find the file specified
+[22:55:16] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[22:57:03] Image received: CAMERA_20260922_225820_002.jpg
+[22:57:03] Detection started for CAMERA_20260922_225820_002.jpg
+[22:57:03] Image received: CAMERA_20260922_225820_002.jpg
+[22:57:03] Detection started for CAMERA_20260922_225820_002.jpg
+[22:57:04] Detection completed
+[22:57:04] Species: Giant Panda
+[22:57:04] Confidence: 58.4%
+[22:57:04] Detection completed
+[22:57:04] Species: Giant Panda
+[22:57:04] Confidence: 58.4%
+[22:57:04] Detection error on CAMERA_20260922_225820_002.jpg: [WinError 2] The system cannot find the file specified
+[22:57:04] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[22:57:25] Image received: CAMERA_20260922_225840_003.jpg
+[22:57:25] Detection started for CAMERA_20260922_225840_003.jpg
+[22:57:25] Image received: CAMERA_20260922_225840_003.jpg
+[22:57:25] Detection started for CAMERA_20260922_225840_003.jpg
+[22:57:25] Detection completed
+[22:57:25] Species: Giant Panda
+[22:57:25] Confidence: 56.1%
+[22:57:25] Detection completed
+[22:57:25] Species: Giant Panda
+[22:57:25] Confidence: 56.1%
+[22:57:25] Detection error on CAMERA_20260922_225840_003.jpg: [WinError 2] The system cannot find the file specified
+[22:57:25] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[22:58:13] Image received: CAMERA_20260922_225930_004.jpg
+[22:58:13] Detection started for CAMERA_20260922_225930_004.jpg
+[22:58:13] Image received: CAMERA_20260922_225930_004.jpg
+[22:58:13] Detection started for CAMERA_20260922_225930_004.jpg
+[22:58:13] Detection completed
+[22:58:13] Species: Jaguar
+[22:58:13] Confidence: 23.3%
+[22:58:14] Detection completed
+[22:58:14] Species: Jaguar
+[22:58:14] Confidence: 23.3%
+[22:58:14] Detection error on CAMERA_20260922_225930_004.jpg: [WinError 2] The system cannot find the file specified
+[22:58:14] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[23:04:59] Image received: CAMERA_20260922_230615_001.jpg
+[23:04:59] Detection started for CAMERA_20260922_230615_001.jpg
+[23:04:59] Image received: CAMERA_20260922_230615_001.jpg
+[23:04:59] Detection started for CAMERA_20260922_230615_001.jpg
+[23:05:04] Detection completed
+[23:05:04] Species: Giant Panda
+[23:05:04] Confidence: 20.6%
+[23:05:04] Detection completed
+[23:05:04] Species: Giant Panda
+[23:05:04] Confidence: 20.6%
+[23:05:04] Detection error on CAMERA_20260922_230615_001.jpg: [WinError 2] The system cannot find the file specified
+[23:05:04] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[23:07:41] Background camera-trap ingestion watcher started.
+[23:09:14] Image received: CAMERA_20260922_231031_001.jpg
+[23:09:14] Detection started for CAMERA_20260922_231031_001.jpg
+[23:09:14] Image received: CAMERA_20260922_231031_001.jpg
+[23:09:14] Detection started for CAMERA_20260922_231031_001.jpg
+[23:09:14] Image received: CAMERA_20260922_231031_001.jpg
+[23:09:14] Detection started for CAMERA_20260922_231031_001.jpg
+[23:09:15] Detection completed
+[23:09:15] Species: Indian Pangolin
+[23:09:15] Confidence: 32.0%
+[23:09:15] Detection completed
+[23:09:15] Species: Indian Pangolin
+[23:09:15] Confidence: 32.0%
+[23:09:15] Detection error on CAMERA_20260922_231031_001.jpg: [WinError 2] The system cannot find the file specified
+[23:09:15] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[23:09:15] Detection completed
+[23:09:15] Species: Indian Pangolin
+[23:09:15] Confidence: 32.0%
+[23:09:15] Detection error on CAMERA_20260922_231031_001.jpg: [WinError 2] The system cannot find the file specified
+[23:09:15] Ingestion worker loop error: [WinError 2] The system cannot find the file specified
+[23:18:39] Background camera-trap ingestion watcher started.
+[23:19:02] Image received: CAMERA_test_verification.jpg
+[23:19:02] Detection started for CAMERA_test_verification.jpg
+[23:19:03] Detection completed
+[23:19:03] Species: Giant Panda
+[23:19:03] Confidence: 50.0%
+[23:20:00] Image received: CAMERA_20260922_232115_001.jpg
+[23:20:00] Detection started for CAMERA_20260922_232115_001.jpg
+[23:20:00] Detection completed
+[23:20:00] Species: Giant Panda
+[23:20:00] Confidence: 32.0%
+[23:20:22] Image received: CAMERA_20260922_232139_002.jpg
+[23:20:22] Detection started for CAMERA_20260922_232139_002.jpg
+[23:20:22] Detection completed
+[23:20:22] Species: Giant Panda
+[23:20:22] Confidence: 44.2%
+[23:37:31] Image received: CAMERA_20260922_233729_001.jpg
+[23:37:31] Detection started for CAMERA_20260922_233729_001.jpg
+[23:37:31] Detection completed
+[23:37:31] Species: Giant Panda
+[23:37:31] Confidence: 41.3%
+[08:00:37] Background camera-trap ingestion watcher started.
+[08:01:32] Background camera-trap ingestion watcher started.
+[08:02:14] Image received: CAMERA_20260922_213501_001.jpg
+[08:02:14] Detection started for CAMERA_20260922_213501_001.jpg
+[08:02:14] Detection completed
+[08:02:14] Species: Bengal Tiger
+[08:02:14] Confidence: 90.2%
+[08:06:27] Image received: CAMERA_20260923_080743_001.jpg
+[08:06:27] Detection started for CAMERA_20260923_080743_001.jpg
+[08:06:28] Detection completed
+[08:06:28] Species: Indian Pangolin
+[08:06:28] Confidence: 25.6%
+[10:00:56] Background camera-trap ingestion watcher started.
+[10:08:51] Background camera-trap ingestion watcher started.
+[10:12:20] Image received: CAMERA_20260923_101337_001.jpg
+[10:12:20] Detection started for CAMERA_20260923_101337_001.jpg
+[10:12:21] Detection completed
+[10:12:21] Species: Giant Panda
+[10:12:21] Confidence: 18.1%
+[10:13:25] Image received: CAMERA_20260923_101442_002.jpg
+[10:13:25] Detection started for CAMERA_20260923_101442_002.jpg
+[10:13:26] Detection completed
+[10:13:26] Species: Bengal Tiger
+[10:13:26] Confidence: 35.8%
+[10:22:12] Image received: CAMERA_20260923_102328_003.jpg
+[10:22:12] Detection started for CAMERA_20260923_102328_003.jpg
+[10:22:12] Detection completed
+[10:22:12] Species: Jaguar
+[10:22:12] Confidence: 22.7%
+[10:22:32] Image received: CAMERA_20260923_102348_001.jpg
+[10:22:32] Detection started for CAMERA_20260923_102348_001.jpg
+[10:22:33] Detection completed
+[10:22:33] Species: Giant Panda
+[10:22:33] Confidence: 39.3%
+[10:49:53] Image received: CAMERA_20260923_105109_002.jpg
+[10:49:53] Detection started for CAMERA_20260923_105109_002.jpg
+[10:49:53] Detection completed
+[10:49:53] Species: Giant Panda
+[10:49:53] Confidence: 59.5%
+[11:12:58] Image received: CAMERA_20260923_111414_001.jpg
+[11:12:58] Detection started for CAMERA_20260923_111414_001.jpg
+[11:12:59] Detection completed
+[11:12:59] Species: Giant Panda
+[11:12:59] Confidence: 66.4%
+[11:18:06] Image received: CAMERA_20260923_111923_002.jpg
+[11:18:06] Detection started for CAMERA_20260923_111923_002.jpg
+[11:18:07] Detection completed
+[11:18:07] Species: Bengal Tiger
+[11:18:07] Confidence: 89.0%
+[11:18:28] Image received: CAMERA_20260923_111944_003.jpg
+[11:18:28] Detection started for CAMERA_20260923_111944_003.jpg
+[11:18:28] Detection completed
+[11:18:28] Species: Giant Panda
+[11:18:28] Confidence: 58.8%
+[11:38:18] Image received: CAMERA_20260923_113935_001.jpg
+[11:38:18] Detection started for CAMERA_20260923_113935_001.jpg
+[11:38:18] Detection completed
+[11:38:18] Species: Giant Panda
+[11:38:18] Confidence: 63.7%
+[17:59:10] Background camera-trap ingestion watcher started.
+[17:59:37] Image received: CAMERA_20260922_213501_001.jpg
+[17:59:37] Detection started for CAMERA_20260922_213501_001.jpg
+[17:59:37] Detection completed
+[17:59:37] Species: Bengal Tiger
+[17:59:37] Confidence: 90.2%
+[18:03:54] Image received: CAMERA_20261128_180356_001.jpg
+[18:03:54] Detection started for CAMERA_20261128_180356_001.jpg
+[18:03:55] Detection completed
+[18:03:55] Species: Giant Panda
+[18:03:55] Confidence: 53.1%
+[18:08:32] Image received: CAMERA_20261128_180834_002.jpg
+[18:08:32] Detection started for CAMERA_20261128_180834_002.jpg
+[18:08:33] Detection completed
+[18:08:33] Species: Bengal Tiger
+[18:08:33] Confidence: 89.9%
+[18:48:04] Background camera-trap ingestion watcher started.
+[18:54:09] Background camera-trap ingestion watcher started.

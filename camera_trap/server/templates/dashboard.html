@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Trap Dashboard — WildAI Sentinel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --clr-bg: #07130b;
+      --clr-surface: rgba(16, 44, 25, 0.7);
+      --clr-surface-card: rgba(22, 58, 33, 0.55);
+      --clr-border: rgba(82, 183, 136, 0.22);
+      --clr-border-glow: rgba(82, 183, 136, 0.45);
+      --clr-accent: #52b788;
+      --clr-accent-light: #b7e4c7;
+      --clr-gold: #d4a853;
+      --clr-danger: #e05b2b;
+      --clr-text: #e8f5e9;
+      --clr-text-muted: #7ca889;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(45, 106, 79, 0.35) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(20, 56, 30, 0.5) 0%, transparent 50%);
+    }
+    header {
+      border-bottom: 1px solid var(--clr-border);
+      background: rgba(10, 26, 15, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      font-size: 1.8rem;
+      background: rgba(82, 183, 136, 0.15);
+      border: 1px solid var(--clr-border);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--clr-border);
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+    .dot.green { background: #52b788; box-shadow: 0 0 8px #52b788; }
+    .dot.red { background: #e05b2b; box-shadow: 0 0 8px #e05b2b; }
+    .dot.pulse { animation: pulseAnim 1.4s infinite; }
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .metric-card {
+      background: var(--clr-surface-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; width: 60px; height: 60px;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.12) 0%, transparent 70%);
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--clr-text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .val-accent { color: var(--clr-accent); }
+    .val-gold { color: var(--clr-gold); }
+    .val-danger { color: var(--clr-danger); }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 1080px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--clr-surface-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Latest Image Preview */
+    .preview-box {
+      position: relative;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      border: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .preview-placeholder {
+      text-align: center;
+      color: var(--clr-text-muted);
+      padding: 20px;
+    }
+    .preview-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .species-tag {
+      background: rgba(10, 26, 15, 0.85);
+      border: 1px solid var(--clr-accent);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--clr-accent-light);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+    .conf-tag {
+      background: rgba(212, 168, 83, 0.25);
+      border: 1px solid var(--clr-gold);
+      color: var(--clr-gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(82, 183, 136, 0.1);
+      padding-bottom: 4px;
+    }
+    .meta-val {
+      color: var(--clr-text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    /* History Table */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 480px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 26, 15, 0.95);
+      color: var(--clr-text-muted);
+      padding: 10px 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--clr-border);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      z-index: 10;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(82, 183, 136, 0.1);
+      color: var(--clr-text);
+    }
+    tr:hover td {
+      background: rgba(82, 183, 136, 0.05);
+    }
+    .record-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .record-row:hover td {
+      background: rgba(82, 183, 136, 0.14) !important;
+    }
+    .record-row.active-row td {
+      background: rgba(82, 183, 136, 0.24) !important;
+      color: #fff;
+    }
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--clr-accent-light);
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(82, 183, 136, 0.15);
+      color: var(--clr-accent);
+      border: 1px solid rgba(82, 183, 136, 0.3);
+    }
+
+    /* Live Terminal Logs */
+    .terminal-box {
+      background: #050b07;
+      border: 1px solid var(--clr-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      max-height: 180px;
+      overflow-y: auto;
+      color: #9cd4ad;
+      line-height: 1.6;
+    }
+    .log-line {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .instructions-card {
+      margin-top: 24px;
+      background: rgba(10, 30, 18, 0.6);
+      border: 1px dashed var(--clr-border);
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, #2d6a4f, #52b788);
+      color: #05140b;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 14px rgba(82, 183, 136, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-icon">📷</span>
+      <div>
+        <div class="brand-title">WildAI Sentinel — Camera Trap Ingestion</div>
+        <div class="brand-sub">Mobile-to-Laptop Realtime Species Detection</div>
+      </div>
+    </div>
+    <div class="top-badges">
+      <div class="badge" id="badge-phone-status">
+        <span class="dot red" id="dot-phone"></span>
+        <span id="text-phone-status">Phone: Disconnected</span>
+      </div>
+      <div class="badge">
+        <span class="dot green pulse"></span>
+        <span>Server: 🟢 Running (:{{ port }})</span>
+      </div>
+      <a href="/mobile" target="_blank" class="btn" style="padding: 6px 14px; font-size: 0.78rem">
+        📱 Open Phone Client
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Metrics Strip (Section 13) -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Images Received</span>
+          <span>📥</span>
+        </div>
+        <div class="metric-val val-accent" id="stat-received">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Images Processed</span>
+          <span>🧠</span>
+        </div>
+        <div class="metric-val val-accent" id="stat-processed">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Queue Pending</span>
+          <span>⏳</span>
+        </div>
+        <div class="metric-val val-gold" id="stat-pending">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Transfer Failures</span>
+          <span>⚠️</span>
+        </div>
+        <div class="metric-val val-danger" id="stat-failed">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">
+          <span>Latest Species</span>
+          <span>🐾</span>
+        </div>
+        <div class="metric-val" id="stat-latest-species" style="font-size: 1.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+          Waiting...
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid (Section 14) -->
+    <div class="main-grid">
+
+      <!-- Left: Latest Image & Detection Card -->
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-left">
+            <span>🖼️</span>
+            <span>Latest Received Frame</span>
+          </div>
+          <span class="status-pill" id="latest-time">Awaiting Image</span>
+        </div>
+
+        <div class="preview-box" id="preview-box">
+          <div class="preview-placeholder" id="preview-placeholder">
+            <div style="font-size: 3rem; margin-bottom: 8px">📡</div>
+            <div style="font-weight: 700">Waiting for Camera-Trap Upload</div>
+            <div style="font-size: 0.75rem; margin-top: 4px">Open camera client on phone to begin auto-capture</div>
+          </div>
+          <img class="preview-img" id="preview-img" style="display:none" alt="Latest camera trap frame">
+          <div class="preview-banner" id="preview-banner" style="display:none">
+            <div class="species-tag" id="preview-species-tag">Bengal Tiger</div>
+            <div class="conf-tag" id="preview-conf-tag">94.2%</div>
+          </div>
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-row">
+            <span>Image Filename:</span>
+            <span class="meta-val" id="meta-filename">—</span>
+          </div>
+          <div class="meta-row">
+            <span>Model Pipeline:</span>
+            <span class="meta-val">MegaDetector V6 → EfficientNetV2-S</span>
+          </div>
+          <div class="meta-row">
+            <span>Detection Confidence:</span>
+            <span class="meta-val" id="meta-confidence">—</span>
+          </div>
+          <div class="meta-row">
+            <span>Phone IP / Network:</span>
+            <span class="meta-val">{{ local_ip }}:{{ port }} (Local Wi-Fi)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Detections History Table -->
+      <div class="card" style="display: flex; flex-direction: column">
+        <div class="card-title">
+          <div class="card-title-left">
+            <span>📋</span>
+            <span>Processed Camera-Trap Records</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--clr-text-muted)" id="records-counter">0 records</span>
+        </div>
+
+        <div class="table-wrap" style="flex: 1">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Time</th>
+                <th>Species</th>
+                <th>Confidence</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="records-table-body">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--clr-text-muted); padding: 30px">
+                  No camera-trap images received yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Event Terminal Logs (Section 20) -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom: 10px">
+        <div class="card-title-left">
+          <span>📟</span>
+          <span>Live Ingestion & Detection Logs</span>
+        </div>
+        <span style="font-size: 0.75rem; color: var(--clr-text-muted)">Auto-updating in realtime</span>
+      </div>
+      <div class="terminal-box" id="terminal-box">
+        <div class="log-line">[SYSTEM] Camera trap server listening on http://{{ local_ip }}:{{ port }}</div>
+        <div class="log-line">[SYSTEM] Integration adapter ready — waiting for mobile phone connection...</div>
+      </div>
+    </div>
+
+    <!-- Quick Connection Guide Banner -->
+    <div class="instructions-card">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; margin-bottom: 4px">📱 How to Connect Your Phone</div>
+        <div style="font-size: 0.85rem; color: var(--clr-text-muted)">
+          1. Connect phone to the same Wi-Fi network.<br>
+          2. Open browser on your phone and go to: <strong>http://{{ local_ip }}:{{ port }}/mobile</strong>
+          {% if auto_ip and auto_ip != local_ip %}
+          <br><span style="opacity: 0.85; font-size: 0.78rem;">(Or current Wi-Fi LAN IP: <strong>http://{{ auto_ip }}:{{ port }}/mobile</strong>)</span>
+          {% endif %}<br>
+          3. Tap <strong>START CAMERA TRAP</strong> to begin auto-capture and transfer!
+        </div>
+      </div>
+      <a href="/mobile" target="_blank" class="btn">
+        <span>Launch Mobile Client</span> ↗
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    let lastLatestImage = null;
+
+    async function pollStats() {
+      try {
+        const resp = await fetch('/api/stats');
+        if (!resp.ok) return;
+        const data = await resp.json();
+
+        // Update phone status badge
+        const badgePhone = document.getElementById('badge-phone-status');
+        const dotPhone = document.getElementById('dot-phone');
+        const textPhone = document.getElementById('text-phone-status');
+        if (data.phone_connected) {
+          dotPhone.className = 'dot green pulse';
+          textPhone.textContent = `Phone: 🟢 Connected (${data.phone_device})`;
+        } else {
+          dotPhone.className = 'dot red';
+          textPhone.textContent = 'Phone: 🔴 Disconnected';
+        }
+
+        // Metrics
+        document.getElementById('stat-received').textContent = data.images_received;
+        document.getElementById('stat-processed').textContent = data.images_processed;
+        document.getElementById('stat-pending').textContent = data.images_pending;
+        document.getElementById('stat-failed').textContent = data.images_failed;
+
+        if (data.latest_detection) {
+          document.getElementById('stat-latest-species').textContent = data.latest_detection;
+        }
+
+        // Update Preview if new image arrived and user hasn't manually pinned another record
+        if (data.latest_image && data.latest_image !== lastLatestImage && !userPinnedFile) {
+          lastLatestImage = data.latest_image;
+          displayPreview({
+            filename: data.latest_image,
+            species: data.latest_detection || 'Animal',
+            confidence: data.latest_confidence || 0,
+            timestamp: 'Just Now'
+          });
+        }
+
+      } catch (err) {
+        console.warn('Poll stats failed:', err);
+      }
+    }
+
+    let currentSelectedFilename = null;
+    let userPinnedFile = false;
+
+    function displayPreview(item) {
+      if (!item || !item.filename) return;
+      currentSelectedFilename = item.filename;
+
+      const imgEl = document.getElementById('preview-img');
+      const placeholder = document.getElementById('preview-placeholder');
+      const banner = document.getElementById('preview-banner');
+
+      placeholder.style.display = 'none';
+      imgEl.style.display = 'block';
+      banner.style.display = 'flex';
+
+      imgEl.onerror = function() {
+        this.style.display = 'none';
+        placeholder.style.display = 'flex';
+        placeholder.innerHTML = `
+          <div style="font-size: 2.2rem; margin-bottom: 6px">📸</div>
+          <div style="font-weight: 700; color: var(--clr-text)">Image File Unavailable</div>
+          <div style="font-size: 0.75rem; margin-top: 4px; color: var(--clr-text-muted)">Click any record with 📷 on the right to preview its captured frame</div>
+        `;
+      };
+
+      imgEl.onload = function() {
+        imgEl.style.display = 'block';
+        placeholder.style.display = 'none';
+      };
+
+      imgEl.src = `/image/processed/${encodeURIComponent(item.filename)}?t=${Date.now()}`;
+      document.getElementById('preview-species-tag').textContent = item.species || 'Animal';
+      document.getElementById('preview-conf-tag').textContent = `${item.confidence || 0}%`;
+      document.getElementById('meta-filename').textContent = item.filename;
+      document.getElementById('meta-confidence').textContent = `${item.confidence || 0}%`;
+      document.getElementById('latest-time').textContent = item.timestamp || 'Recorded';
+
+      // Highlight row if in table
+      document.querySelectorAll('.record-row').forEach(tr => {
+        tr.classList.toggle('active-row', tr.dataset.filename === item.filename);
+      });
+    }
+
+    window.previewRecord = function(recordJson) {
+      userPinnedFile = true;
+      try {
+        const item = typeof recordJson === 'string' ? JSON.parse(recordJson) : recordJson;
+        displayPreview(item);
+      } catch (e) {
+        console.error('Error previewing record:', e);
+      }
+    };
+
+    let firstLoadDone = false;
+
+    async function pollRecords() {
+      try {
+        const resp = await fetch('/api/records');
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const records = data.records || [];
+        document.getElementById('records-counter').textContent = `${records.length} records`;
+
+        const tbody = document.getElementById('records-table-body');
+        if (records.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--clr-text-muted); padding: 30px">No camera-trap images received yet.</td></tr>`;
+          return;
+        }
+
+        // On first load, automatically preview the newest record that has an image
+        if (!firstLoadDone && !currentSelectedFilename) {
+          firstLoadDone = true;
+          const withImg = records.find(r => r.has_image) || records[0];
+          if (withImg) displayPreview(withImg);
+        }
+
+        tbody.innerHTML = records.map(r => `
+          <tr class="record-row ${r.filename === currentSelectedFilename ? 'active-row' : ''}" 
+              data-filename="${r.filename}" 
+              onclick="previewRecord(${JSON.stringify(JSON.stringify(r))})"
+              title="Click to view image in preview panel">
+            <td class="cell-mono">
+              <span style="margin-right:6px; opacity:${r.has_image ? '1' : '0.4'}">${r.has_image ? '📷' : '📄'}</span>
+              ${r.filename}
+            </td>
+            <td style="color: var(--clr-text-muted)">${r.timestamp || '—'}</td>
+            <td style="font-weight: 700; color: var(--clr-accent-light)">${r.species || 'Unknown'}</td>
+            <td style="font-weight: 700; color: var(--clr-gold)">${r.confidence ? r.confidence + '%' : '—'}</td>
+            <td><span class="status-pill">${r.status || 'Processed'}</span></td>
+          </tr>
+        `).join('');
+
+      } catch (err) {
+        console.warn('Poll records failed:', err);
+      }
+    }
+
+    async function pollLogs() {
+      try {
+        const resp = await fetch('/api/logs');
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const logs = data.logs || [];
+        if (logs.length > 0) {
+          const terminal = document.getElementById('terminal-box');
+          terminal.innerHTML = logs.map(l => `<div class="log-line">${l}</div>`).join('');
+          terminal.scrollTop = terminal.scrollHeight;
+        }
+      } catch (err) {
+        console.warn('Poll logs failed:', err);
+      }
+    }
+
+    // Polling Intervals
+    setInterval(pollStats, 1500);
+    setInterval(pollRecords, 2500);
+    setInterval(pollLogs, 2000);
+
+    pollStats();
+    pollRecords();
+    pollLogs();
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "filename": "CAMERA_20260922_213510_003.jpg",
+  "timestamp": "2026-09-22 22:12:19",
+  "species": "Bengal Tiger",
+  "confidence": 94.8,
+  "boxes": [],
+  "detections": [
+    {
+      "species": "Bengal Tiger",
+      "confidence": 94.8,
+      "box": null,
+      "color": "#d4a853",
+      "status": "Endangered",
+      "emoji": "\ud83d\udc2f"
+    }
+  ],
+  "top_predictions": [
+    {
+      "color": "#d4a853",
+      "name": "Bengal Tiger",
+      "pct": 94.8
+    },
+    {
+      "color": "#e05b2b",
+      "name": "Red Panda",
+      "pct": 0.8
+    },
+    {
+      "color": "#e07b39",
+      "name": "Jaguar",
+      "pct": 0.8
+    },
+    {
+      "color": "#a0522d",
+      "name": "Brown Bear",
+      "pct": 0.7
+    },
+    {
+      "color": "#ffffff",
+      "name": "Giant Panda",
+      "pct": 0.6
+    }
+  ],
+  "pipeline": "MegaDetector V6 \u2192 EfficientNetV2-S",
+  "status": "Processed"
+}
